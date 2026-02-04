@@ -14,14 +14,9 @@
       --text: #ffffff;
       --text-secondary: #a0a0a0;
       --success: #10b981;
-      --warning: #f59e0b;
     }
     
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -37,37 +32,14 @@
       margin-bottom: 24px;
     }
     
-    .header h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
+    .header h1 { font-size: 24px; margin-bottom: 8px; }
+    .header .balance { font-size: 32px; font-weight: bold; color: var(--accent-light); }
+    .header .balance-label { font-size: 14px; color: var(--text-secondary); }
     
-    .header .balance {
-      font-size: 32px;
-      font-weight: bold;
-      color: var(--accent-light);
-    }
+    .section { margin-bottom: 24px; }
+    .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary); }
     
-    .header .balance-label {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-    
-    .section {
-      margin-bottom: 24px;
-    }
-    
-    .section-title {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--text-secondary);
-    }
-    
-    .brain-selector {
-      display: flex;
-      gap: 8px;
-    }
+    .brain-selector { display: flex; gap: 8px; }
     
     .brain-btn {
       flex: 1;
@@ -81,27 +53,11 @@
       text-align: center;
     }
     
-    .brain-btn.active {
-      border-color: var(--accent);
-      background: rgba(124, 58, 237, 0.2);
-    }
+    .brain-btn.active { border-color: var(--accent); background: rgba(124, 58, 237, 0.2); }
+    .brain-btn .emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+    .brain-btn .name { font-size: 12px; font-weight: 600; }
     
-    .brain-btn .emoji {
-      font-size: 24px;
-      display: block;
-      margin-bottom: 4px;
-    }
-    
-    .brain-btn .name {
-      font-size: 12px;
-      font-weight: 600;
-    }
-    
-    .packages {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .packages { display: flex; flex-direction: column; gap: 8px; }
     
     .package {
       display: flex;
@@ -112,55 +68,27 @@
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s;
+      border: 2px solid transparent;
     }
     
-    .package:hover {
-      background: rgba(124, 58, 237, 0.2);
-    }
+    .package:hover, .package.selected { border-color: var(--accent); background: rgba(124, 58, 237, 0.2); }
+    .package .info { display: flex; flex-direction: column; }
+    .package .tokens { font-size: 18px; font-weight: 600; }
+    .package .desc { font-size: 12px; color: var(--text-secondary); }
+    .package .price { font-size: 18px; font-weight: bold; color: var(--accent-light); }
     
-    .package .info {
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .package .tokens {
-      font-size: 18px;
-      font-weight: 600;
-    }
-    
-    .package .desc {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-    
-    .package .price {
-      font-size: 18px;
-      font-weight: bold;
-      color: var(--accent-light);
-    }
-    
-    .status-card {
-      padding: 20px;
+    .input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid var(--card);
+      border-radius: 12px;
       background: var(--card);
-      border-radius: 16px;
-      text-align: center;
-    }
-    
-    .status-card .icon {
-      font-size: 48px;
+      color: var(--text);
+      font-size: 16px;
       margin-bottom: 12px;
     }
     
-    .status-card .title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    
-    .status-card .subtitle {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
+    .input:focus { outline: none; border-color: var(--accent); }
     
     .btn {
       width: 100%;
@@ -174,152 +102,82 @@
       margin-top: 12px;
     }
     
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-light); }
+    .btn-primary:disabled { background: #444; cursor: not-allowed; }
+    .btn-secondary { background: var(--card); color: var(--text); }
     
-    .btn-primary:hover {
-      background: var(--accent-light);
-    }
+    .hidden { display: none !important; }
     
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-    }
+    .email-section { margin-top: 20px; padding: 20px; background: var(--card); border-radius: 16px; }
+    .email-section h3 { margin-bottom: 12px; }
     
-    .input {
-      width: 100%;
+    .selected-info {
       padding: 16px;
-      border: 2px solid var(--card);
+      background: rgba(124, 58, 237, 0.2);
       border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
+      text-align: center;
     }
     
-    .input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    
-    .hidden {
-      display: none !important;
-    }
-    
-    .loader {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-radius: 50%;
-      border-top-color: white;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .selected-info .pkg-name { font-size: 18px; font-weight: 600; }
+    .selected-info .pkg-price { font-size: 24px; font-weight: bold; color: var(--accent-light); margin-top: 4px; }
   </style>
 </head>
 <body>
-  <!-- Main Screen -->
-  <div id="screen-main">
-    <div class="header">
-      <h1>☁️ CloudBot</h1>
-      <div class="balance-label">Баланс</div>
-      <div class="balance" id="balance">0</div>
-      <div class="balance-label">токенов</div>
-    </div>
-    
-    <div class="section">
-      <div class="section-title">🧠 Мозг</div>
-      <div class="brain-selector">
-        <button class="brain-btn active" data-brain="basic" onclick="selectBrain('basic')">
-          <span class="emoji">🧠</span>
-          <span class="name">Базовый</span>
-        </button>
-        <button class="brain-btn" data-brain="smart" onclick="selectBrain('smart')">
-          <span class="emoji">🎯</span>
-          <span class="name">Умный</span>
-        </button>
-        <button class="brain-btn" data-brain="genius" onclick="selectBrain('genius')">
-          <span class="emoji">🚀</span>
-          <span class="name">Гений</span>
-        </button>
-      </div>
-    </div>
-    
-    <div class="section">
-      <div class="section-title">💰 Купить токены</div>
-      <div class="packages" id="packages">
-        <!-- Заполняется JS -->
-      </div>
+  <div class="header">
+    <h1>☁️ CloudBot</h1>
+    <div class="balance-label">Выбери пакет токенов</div>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">🧠 Мозг</div>
+    <div class="brain-selector">
+      <button class="brain-btn active" data-brain="basic" onclick="selectBrain('basic')">
+        <span class="emoji">🧠</span>
+        <span class="name">Базовый</span>
+      </button>
+      <button class="brain-btn" data-brain="smart" onclick="selectBrain('smart')">
+        <span class="emoji">🎯</span>
+        <span class="name">Умный</span>
+      </button>
+      <button class="brain-btn" data-brain="genius" onclick="selectBrain('genius')">
+        <span class="emoji">🚀</span>
+        <span class="name">Гений</span>
+      </button>
     </div>
   </div>
   
-  <!-- Payment Screen -->
-  <div id="screen-payment" class="hidden">
-    <div class="status-card">
-      <div class="icon">💳</div>
-      <div class="title" id="payment-title">Стартер — 190 ₽</div>
-      <div class="subtitle">100 000 токенов</div>
-    </div>
-    
-    <input type="email" class="input" id="email-input" placeholder="Введи email для чека">
-    
-    <button class="btn btn-primary" id="btn-pay" onclick="createPayment()">
-      Перейти к оплате
-    </button>
-    <button class="btn btn-secondary" onclick="showMain()">
-      ← Назад
-    </button>
+  <div class="section">
+    <div class="section-title">💰 Пакеты</div>
+    <div class="packages" id="packages"></div>
   </div>
   
-  <!-- Waiting Payment Screen -->
-  <div id="screen-waiting" class="hidden">
-    <div class="status-card">
-      <div class="icon">⏳</div>
-      <div class="title">Ожидаем оплату</div>
-      <div class="subtitle">После оплаты нажми кнопку ниже</div>
+  <div class="email-section hidden" id="email-section">
+    <h3>📧 Email для чека</h3>
+    <div class="selected-info">
+      <div class="pkg-name" id="selected-name">—</div>
+      <div class="pkg-price" id="selected-price">—</div>
     </div>
-    
-    <button class="btn btn-primary" id="btn-check" onclick="checkPayment()">
-      ✅ Я оплатил
+    <input type="email" class="input" id="email-input" placeholder="your@email.com">
+    <button class="btn btn-primary" id="btn-pay" onclick="submitPayment()">
+      💳 Перейти к оплате
     </button>
-    <button class="btn btn-secondary" onclick="showMain()">
-      ← Назад
-    </button>
-  </div>
-  
-  <!-- Success Screen -->
-  <div id="screen-success" class="hidden">
-    <div class="status-card">
-      <div class="icon">🎉</div>
-      <div class="title">Оплата подтверждена!</div>
-      <div class="subtitle" id="success-tokens">+100 000 токенов</div>
-    </div>
-    
-    <button class="btn btn-primary" onclick="showMain()">
-      Отлично!
+    <button class="btn btn-secondary" onclick="cancelSelection()">
+      ← Выбрать другой пакет
     </button>
   </div>
 
   <script>
-    // Telegram WebApp
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
     
-    // State
     let currentBrain = 'basic';
     let selectedPackage = null;
-    let userData = null;
     
-    // Packages data
     const PACKAGES = {
       basic: [
         { id: 'basic_starter', name: 'Стартер', tokens: 100000, price: 190 },
@@ -339,7 +197,7 @@
     };
     
     function formatTokens(n) {
-      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000000) return (n / 1000000).toFixed(0) + 'M';
       if (n >= 1000) return Math.round(n / 1000) + 'k';
       return n.toString();
     }
@@ -353,12 +211,9 @@
       document.querySelectorAll('.brain-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.brain === brain);
       });
+      selectedPackage = null;
+      document.getElementById('email-section').classList.add('hidden');
       renderPackages();
-      
-      // Отправляем в бота
-      if (tg) {
-        tg.sendData(JSON.stringify({ action: 'set_brain', brain }));
-      }
     }
     
     function renderPackages() {
@@ -366,7 +221,7 @@
       const packages = PACKAGES[currentBrain];
       
       container.innerHTML = packages.map(pkg => `
-        <div class="package" onclick="selectPackage('${pkg.id}')">
+        <div class="package" data-id="${pkg.id}" onclick="selectPackage('${pkg.id}')">
           <div class="info">
             <div class="tokens">${formatTokens(pkg.tokens)} токенов</div>
             <div class="desc">${pkg.name}</div>
@@ -380,79 +235,60 @@
       const packages = PACKAGES[currentBrain];
       selectedPackage = packages.find(p => p.id === pkgId);
       
+      document.querySelectorAll('.package').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === pkgId);
+      });
+      
       if (selectedPackage) {
-        document.getElementById('payment-title').textContent = 
-          `${selectedPackage.name} — ${formatPrice(selectedPackage.price)}`;
-        showScreen('payment');
+        document.getElementById('selected-name').textContent = 
+          `${selectedPackage.name} — ${formatTokens(selectedPackage.tokens)} токенов`;
+        document.getElementById('selected-price').textContent = formatPrice(selectedPackage.price);
+        document.getElementById('email-section').classList.remove('hidden');
+        document.getElementById('email-input').focus();
       }
     }
     
-    function showScreen(name) {
-      document.querySelectorAll('[id^="screen-"]').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`screen-${name}`).classList.remove('hidden');
+    function cancelSelection() {
+      selectedPackage = null;
+      document.querySelectorAll('.package').forEach(el => el.classList.remove('selected'));
+      document.getElementById('email-section').classList.add('hidden');
     }
     
-    function showMain() {
-      showScreen('main');
-    }
-    
-    async function createPayment() {
-      const email = document.getElementById('email-input').value;
+    function submitPayment() {
+      const email = document.getElementById('email-input').value.trim();
+      
       if (!email || !email.includes('@')) {
         alert('Введи корректный email');
         return;
       }
       
-      const btn = document.getElementById('btn-pay');
-      btn.innerHTML = '<span class="loader"></span>';
-      btn.disabled = true;
-      
-      // Отправляем в бота
-      if (tg) {
-        tg.sendData(JSON.stringify({
-          action: 'create_payment',
-          packageId: selectedPackage.id,
-          email: email
-        }));
+      if (!selectedPackage) {
+        alert('Выбери пакет');
+        return;
       }
       
-      // Показываем экран ожидания
-      setTimeout(() => {
-        btn.innerHTML = 'Перейти к оплате';
-        btn.disabled = false;
-        showScreen('waiting');
-      }, 1000);
-    }
-    
-    async function checkPayment() {
-      const btn = document.getElementById('btn-check');
-      btn.innerHTML = '<span class="loader"></span> Проверяю...';
-      btn.disabled = true;
+      // Отправляем данные боту
+      const data = {
+        action: 'buy_tokens',
+        packageId: selectedPackage.id,
+        brain: currentBrain,
+        email: email,
+        tokens: selectedPackage.tokens,
+        price: selectedPackage.price
+      };
       
-      // Отправляем в бота
       if (tg) {
-        tg.sendData(JSON.stringify({ action: 'check_payment' }));
+        tg.sendData(JSON.stringify(data));
+        tg.close();
+      } else {
+        // Для тестирования без Telegram
+        console.log('Data to send:', data);
+        alert('Данные отправлены боту: ' + JSON.stringify(data));
       }
-      
-      // Симуляция (в реальности бот ответит)
-      setTimeout(() => {
-        btn.innerHTML = '✅ Я оплатил';
-        btn.disabled = false;
-      }, 2000);
-    }
-    
-    function showSuccess(tokens) {
-      document.getElementById('success-tokens').textContent = `+${formatTokens(tokens)} токенов`;
-      showScreen('success');
     }
     
     // Init
     renderPackages();
-    
-    // Получаем данные от бота
-    if (tg && tg.initDataUnsafe?.user) {
-      document.getElementById('balance').textContent = '—';
-    }
   </script>
 </body>
 </html>
