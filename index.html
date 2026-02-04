@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>CloudBot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --card: #16213e;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --text: #ffffff;
+      --text-secondary: #a0a0a0;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    
+    .header .balance {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--accent-light);
+    }
+    
+    .header .balance-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .section {
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .brain-selector {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .brain-btn {
+      flex: 1;
+      padding: 16px 8px;
+      border: 2px solid var(--card);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    
+    .brain-btn.active {
+      border-color: var(--accent);
+      background: rgba(124, 58, 237, 0.2);
+    }
+    
+    .brain-btn .emoji {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    
+    .brain-btn .name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .packages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .package {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: var(--card);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .package:hover {
+      background: rgba(124, 58, 237, 0.2);
+    }
+    
+    .package .info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .package .tokens {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .package .desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .package .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-light);
+    }
+    
+    .status-card {
+      padding: 20px;
+      background: var(--card);
+      border-radius: 16px;
+      text-align: center;
+    }
+    
+    .status-card .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    
+    .status-card .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .status-card .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 12px;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-light);
+    }
+    
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+    }
+    
+    .input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid var(--card);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main Screen -->
+  <div id="screen-main">
+    <div class="header">
+      <h1>☁️ CloudBot</h1>
+      <div class="balance-label">Баланс</div>
+      <div class="balance" id="balance">0</div>
+      <div class="balance-label">токенов</div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">🧠 Мозг</div>
+      <div class="brain-selector">
+        <button class="brain-btn active" data-brain="basic" onclick="selectBrain('basic')">
+          <span class="emoji">🧠</span>
+          <span class="name">Базовый</span>
+        </button>
+        <button class="brain-btn" data-brain="smart" onclick="selectBrain('smart')">
+          <span class="emoji">🎯</span>
+          <span class="name">Умный</span>
+        </button>
+        <button class="brain-btn" data-brain="genius" onclick="selectBrain('genius')">
+          <span class="emoji">🚀</span>
+          <span class="name">Гений</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">💰 Купить токены</div>
+      <div class="packages" id="packages">
+        <!-- Заполняется JS -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Payment Screen -->
+  <div id="screen-payment" class="hidden">
+    <div class="status-card">
+      <div class="icon">💳</div>
+      <div class="title" id="payment-title">Стартер — 190 ₽</div>
+      <div class="subtitle">100 000 токенов</div>
+    </div>
+    
+    <input type="email" class="input" id="email-input" placeholder="Введи email для чека">
+    
+    <button class="btn btn-primary" id="btn-pay" onclick="createPayment()">
+      Перейти к оплате
+    </button>
+    <button class="btn btn-secondary" onclick="showMain()">
+      ← Назад
+    </button>
+  </div>
+  
+  <!-- Waiting Payment Screen -->
+  <div id="screen-waiting" class="hidden">
+    <div class="status-card">
+      <div class="icon">⏳</div>
+      <div class="title">Ожидаем оплату</div>
+      <div class="subtitle">После оплаты нажми кнопку ниже</div>
+    </div>
+    
+    <button class="btn btn-primary" id="btn-check" onclick="checkPayment()">
+      ✅ Я оплатил
+    </button>
+    <button class="btn btn-secondary" onclick="showMain()">
+      ← Назад
+    </button>
+  </div>
+  
+  <!-- Success Screen -->
+  <div id="screen-success" class="hidden">
+    <div class="status-card">
+      <div class="icon">🎉</div>
+      <div class="title">Оплата подтверждена!</div>
+      <div class="subtitle" id="success-tokens">+100 000 токенов</div>
+    </div>
+    
+    <button class="btn btn-primary" onclick="showMain()">
+      Отлично!
+    </button>
+  </div>
+
+  <script>
+    // Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+    
+    // State
+    let currentBrain = 'basic';
+    let selectedPackage = null;
+    let userData = null;
+    
+    // Packages data
+    const PACKAGES = {
+      basic: [
+        { id: 'basic_starter', name: 'Стартер', tokens: 100000, price: 190 },
+        { id: 'basic_medium', name: 'Оптимал', tokens: 300000, price: 590 },
+        { id: 'basic_pro', name: 'Про', tokens: 1000000, price: 1890 },
+      ],
+      smart: [
+        { id: 'smart_starter', name: 'Стартер', tokens: 100000, price: 590 },
+        { id: 'smart_medium', name: 'Оптимал', tokens: 300000, price: 1690 },
+        { id: 'smart_pro', name: 'Про', tokens: 1000000, price: 5490 },
+      ],
+      genius: [
+        { id: 'genius_starter', name: 'Стартер', tokens: 100000, price: 990 },
+        { id: 'genius_medium', name: 'Оптимал', tokens: 300000, price: 2790 },
+        { id: 'genius_pro', name: 'Про', tokens: 1000000, price: 8990 },
+      ],
+    };
+    
+    function formatTokens(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return Math.round(n / 1000) + 'k';
+      return n.toString();
+    }
+    
+    function formatPrice(n) {
+      return n.toLocaleString('ru-RU') + ' ₽';
+    }
+    
+    function selectBrain(brain) {
+      currentBrain = brain;
+      document.querySelectorAll('.brain-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.brain === brain);
+      });
+      renderPackages();
+      
+      // Отправляем в бота
+      if (tg) {
+        tg.sendData(JSON.stringify({ action: 'set_brain', brain }));
+      }
+    }
+    
+    function renderPackages() {
+      const container = document.getElementById('packages');
+      const packages = PACKAGES[currentBrain];
+      
+      container.innerHTML = packages.map(pkg => `
+        <div class="package" onclick="selectPackage('${pkg.id}')">
+          <div class="info">
+            <div class="tokens">${formatTokens(pkg.tokens)} токенов</div>
+            <div class="desc">${pkg.name}</div>
+          </div>
+          <div class="price">${formatPrice(pkg.price)}</div>
+        </div>
+      `).join('');
+    }
+    
+    function selectPackage(pkgId) {
+      const packages = PACKAGES[currentBrain];
+      selectedPackage = packages.find(p => p.id === pkgId);
+      
+      if (selectedPackage) {
+        document.getElementById('payment-title').textContent = 
+          `${selectedPackage.name} — ${formatPrice(selectedPackage.price)}`;
+        showScreen('payment');
+      }
+    }
+    
+    function showScreen(name) {
+      document.querySelectorAll('[id^="screen-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`screen-${name}`).classList.remove('hidden');
+    }
+    
+    function showMain() {
+      showScreen('main');
+    }
+    
+    async function createPayment() {
+      const email = document.getElementById('email-input').value;
+      if (!email || !email.includes('@')) {
+        alert('Введи корректный email');
+        return;
+      }
+      
+      const btn = document.getElementById('btn-pay');
+      btn.innerHTML = '<span class="loader"></span>';
+      btn.disabled = true;
+      
+      // Отправляем в бота
+      if (tg) {
+        tg.sendData(JSON.stringify({
+          action: 'create_payment',
+          packageId: selectedPackage.id,
+          email: email
+        }));
+      }
+      
+      // Показываем экран ожидания
+      setTimeout(() => {
+        btn.innerHTML = 'Перейти к оплате';
+        btn.disabled = false;
+        showScreen('waiting');
+      }, 1000);
+    }
+    
+    async function checkPayment() {
+      const btn = document.getElementById('btn-check');
+      btn.innerHTML = '<span class="loader"></span> Проверяю...';
+      btn.disabled = true;
+      
+      // Отправляем в бота
+      if (tg) {
+        tg.sendData(JSON.stringify({ action: 'check_payment' }));
+      }
+      
+      // Симуляция (в реальности бот ответит)
+      setTimeout(() => {
+        btn.innerHTML = '✅ Я оплатил';
+        btn.disabled = false;
+      }, 2000);
+    }
+    
+    function showSuccess(tokens) {
+      document.getElementById('success-tokens').textContent = `+${formatTokens(tokens)} токенов`;
+      showScreen('success');
+    }
+    
+    // Init
+    renderPackages();
+    
+    // Получаем данные от бота
+    if (tg && tg.initDataUnsafe?.user) {
+      document.getElementById('balance').textContent = '—';
+    }
+  </script>
+</body>
+</html>
