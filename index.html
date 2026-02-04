@@ -13,282 +13,215 @@
       --accent-light: #a78bfa;
       --text: #ffffff;
       --text-secondary: #a0a0a0;
-      --success: #10b981;
     }
-    
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
-      padding-bottom: 100px;
     }
-    
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    
+    .header { text-align: center; margin-bottom: 24px; }
     .header h1 { font-size: 24px; margin-bottom: 8px; }
-    .header .balance { font-size: 32px; font-weight: bold; color: var(--accent-light); }
-    .header .balance-label { font-size: 14px; color: var(--text-secondary); }
-    
     .section { margin-bottom: 24px; }
-    .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary); }
-    
+    .section-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary); }
     .brain-selector { display: flex; gap: 8px; }
-    
     .brain-btn {
-      flex: 1;
-      padding: 16px 8px;
-      border: 2px solid var(--card);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
+      flex: 1; padding: 12px 8px; border: 2px solid var(--card); border-radius: 12px;
+      background: var(--card); color: var(--text); cursor: pointer; text-align: center;
     }
-    
     .brain-btn.active { border-color: var(--accent); background: rgba(124, 58, 237, 0.2); }
-    .brain-btn .emoji { font-size: 24px; display: block; margin-bottom: 4px; }
-    .brain-btn .name { font-size: 12px; font-weight: 600; }
-    
+    .brain-btn .emoji { font-size: 20px; display: block; }
+    .brain-btn .name { font-size: 11px; font-weight: 600; }
     .packages { display: flex; flex-direction: column; gap: 8px; }
-    
     .package {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px;
-      background: var(--card);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px; background: var(--card); border-radius: 12px; cursor: pointer;
       border: 2px solid transparent;
     }
-    
-    .package:hover, .package.selected { border-color: var(--accent); background: rgba(124, 58, 237, 0.2); }
-    .package .info { display: flex; flex-direction: column; }
-    .package .tokens { font-size: 18px; font-weight: 600; }
-    .package .desc { font-size: 12px; color: var(--text-secondary); }
-    .package .price { font-size: 18px; font-weight: bold; color: var(--accent-light); }
-    
+    .package.selected { border-color: var(--accent); background: rgba(124, 58, 237, 0.2); }
+    .package .tokens { font-size: 16px; font-weight: 600; }
+    .package .desc { font-size: 11px; color: var(--text-secondary); }
+    .package .price { font-size: 16px; font-weight: bold; color: var(--accent-light); }
+    .form-section {
+      margin-top: 20px; padding: 16px; background: var(--card); border-radius: 16px;
+      display: none;
+    }
+    .form-section.show { display: block; }
+    .form-section h3 { margin-bottom: 12px; font-size: 14px; }
     .input {
-      width: 100%;
-      padding: 16px;
-      border: 2px solid var(--card);
-      border-radius: 12px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 16px;
-      margin-bottom: 12px;
+      width: 100%; padding: 14px; border: 2px solid #333; border-radius: 12px;
+      background: #111; color: var(--text); font-size: 16px; margin-bottom: 12px;
     }
-    
     .input:focus { outline: none; border-color: var(--accent); }
-    
     .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      margin-top: 12px;
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
     }
-    
     .btn-primary { background: var(--accent); color: white; }
-    .btn-primary:hover { background: var(--accent-light); }
-    .btn-primary:disabled { background: #444; cursor: not-allowed; }
-    .btn-secondary { background: var(--card); color: var(--text); }
-    
-    .hidden { display: none !important; }
-    
-    .email-section { margin-top: 20px; padding: 20px; background: var(--card); border-radius: 16px; }
-    .email-section h3 { margin-bottom: 12px; }
-    
-    .selected-info {
-      padding: 16px;
-      background: rgba(124, 58, 237, 0.2);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    
-    .selected-info .pkg-name { font-size: 18px; font-weight: 600; }
-    .selected-info .pkg-price { font-size: 24px; font-weight: bold; color: var(--accent-light); margin-top: 4px; }
+    .btn-secondary { background: #333; color: var(--text); margin-top: 8px; }
+    .selected-info { text-align: center; margin-bottom: 12px; }
+    .selected-info .name { font-size: 14px; }
+    .selected-info .price { font-size: 20px; font-weight: bold; color: var(--accent-light); }
+    .status { text-align: center; padding: 20px; display: none; }
+    .status.show { display: block; }
+    .status .icon { font-size: 40px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>☁️ CloudBot</h1>
-    <div class="balance-label">Выбери пакет токенов</div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">🧠 Мозг</div>
-    <div class="brain-selector">
-      <button class="brain-btn active" data-brain="basic" onclick="selectBrain('basic')">
-        <span class="emoji">🧠</span>
-        <span class="name">Базовый</span>
-      </button>
-      <button class="brain-btn" data-brain="smart" onclick="selectBrain('smart')">
-        <span class="emoji">🎯</span>
-        <span class="name">Умный</span>
-      </button>
-      <button class="brain-btn" data-brain="genius" onclick="selectBrain('genius')">
-        <span class="emoji">🚀</span>
-        <span class="name">Гений</span>
-      </button>
+  <div id="app">
+    <div class="header">
+      <h1>☁️ CloudBot</h1>
     </div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">💰 Пакеты</div>
-    <div class="packages" id="packages"></div>
-  </div>
-  
-  <div class="email-section hidden" id="email-section">
-    <h3>📧 Email для чека</h3>
-    <div class="selected-info">
-      <div class="pkg-name" id="selected-name">—</div>
-      <div class="pkg-price" id="selected-price">—</div>
+    
+    <div class="section">
+      <div class="section-title">🧠 Мозг</div>
+      <div class="brain-selector" id="brains"></div>
     </div>
-    <input type="email" class="input" id="email-input" placeholder="your@email.com">
-    <button class="btn btn-primary" id="btn-pay" onclick="submitPayment()">
-      💳 Перейти к оплате
-    </button>
-    <button class="btn btn-secondary" onclick="cancelSelection()">
-      ← Выбрать другой пакет
-    </button>
+    
+    <div class="section">
+      <div class="section-title">💰 Пакет</div>
+      <div class="packages" id="packages"></div>
+    </div>
+    
+    <div class="form-section" id="form">
+      <h3>📧 Email для чека</h3>
+      <div class="selected-info">
+        <div class="name" id="sel-name">—</div>
+        <div class="price" id="sel-price">—</div>
+      </div>
+      <input type="email" class="input" id="email" placeholder="email@example.com">
+      <button class="btn btn-primary" id="submit-btn">💳 Оплатить</button>
+      <button class="btn btn-secondary" id="cancel-btn">Отмена</button>
+    </div>
+    
+    <div class="status" id="status">
+      <div class="icon">⏳</div>
+      <div>Отправка...</div>
+    </div>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
     
-    let currentBrain = 'basic';
-    let selectedPackage = null;
+    let brain = 'basic';
+    let pkg = null;
     
-    const PACKAGES = {
+    const BRAINS = [
+      { id: 'basic', emoji: '🧠', name: 'Базовый' },
+      { id: 'smart', emoji: '🎯', name: 'Умный' },
+      { id: 'genius', emoji: '🚀', name: 'Гений' }
+    ];
+    
+    const PKGS = {
       basic: [
         { id: 'basic_starter', name: 'Стартер', tokens: 100000, price: 190 },
         { id: 'basic_medium', name: 'Оптимал', tokens: 300000, price: 590 },
-        { id: 'basic_pro', name: 'Про', tokens: 1000000, price: 1890 },
+        { id: 'basic_pro', name: 'Про', tokens: 1000000, price: 1890 }
       ],
       smart: [
         { id: 'smart_starter', name: 'Стартер', tokens: 100000, price: 590 },
         { id: 'smart_medium', name: 'Оптимал', tokens: 300000, price: 1690 },
-        { id: 'smart_pro', name: 'Про', tokens: 1000000, price: 5490 },
+        { id: 'smart_pro', name: 'Про', tokens: 1000000, price: 5490 }
       ],
       genius: [
         { id: 'genius_starter', name: 'Стартер', tokens: 100000, price: 990 },
         { id: 'genius_medium', name: 'Оптимал', tokens: 300000, price: 2790 },
-        { id: 'genius_pro', name: 'Про', tokens: 1000000, price: 8990 },
-      ],
+        { id: 'genius_pro', name: 'Про', tokens: 1000000, price: 8990 }
+      ]
     };
     
-    function formatTokens(n) {
-      if (n >= 1000000) return (n / 1000000).toFixed(0) + 'M';
-      if (n >= 1000) return Math.round(n / 1000) + 'k';
-      return n.toString();
+    function fmt(n) {
+      return n >= 1000000 ? (n/1000000)+'M' : n >= 1000 ? (n/1000)+'k' : n;
     }
     
-    function formatPrice(n) {
-      return n.toLocaleString('ru-RU') + ' ₽';
-    }
-    
-    function selectBrain(brain) {
-      currentBrain = brain;
-      document.querySelectorAll('.brain-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.brain === brain);
-      });
-      selectedPackage = null;
-      document.getElementById('email-section').classList.add('hidden');
-      renderPackages();
-    }
-    
-    function renderPackages() {
-      const container = document.getElementById('packages');
-      const packages = PACKAGES[currentBrain];
+    function render() {
+      // Brains
+      document.getElementById('brains').innerHTML = BRAINS.map(b => 
+        `<div class="brain-btn ${b.id === brain ? 'active' : ''}" onclick="setBrain('${b.id}')">
+          <span class="emoji">${b.emoji}</span>
+          <span class="name">${b.name}</span>
+        </div>`
+      ).join('');
       
-      container.innerHTML = packages.map(pkg => `
-        <div class="package" data-id="${pkg.id}" onclick="selectPackage('${pkg.id}')">
-          <div class="info">
-            <div class="tokens">${formatTokens(pkg.tokens)} токенов</div>
-            <div class="desc">${pkg.name}</div>
+      // Packages
+      document.getElementById('packages').innerHTML = PKGS[brain].map(p => 
+        `<div class="package ${pkg?.id === p.id ? 'selected' : ''}" onclick="setPkg('${p.id}')">
+          <div>
+            <div class="tokens">${fmt(p.tokens)} токенов</div>
+            <div class="desc">${p.name}</div>
           </div>
-          <div class="price">${formatPrice(pkg.price)}</div>
-        </div>
-      `).join('');
-    }
-    
-    function selectPackage(pkgId) {
-      const packages = PACKAGES[currentBrain];
-      selectedPackage = packages.find(p => p.id === pkgId);
+          <div class="price">${p.price} ₽</div>
+        </div>`
+      ).join('');
       
-      document.querySelectorAll('.package').forEach(el => {
-        el.classList.toggle('selected', el.dataset.id === pkgId);
-      });
-      
-      if (selectedPackage) {
-        document.getElementById('selected-name').textContent = 
-          `${selectedPackage.name} — ${formatTokens(selectedPackage.tokens)} токенов`;
-        document.getElementById('selected-price').textContent = formatPrice(selectedPackage.price);
-        document.getElementById('email-section').classList.remove('hidden');
-        document.getElementById('email-input').focus();
+      // Form
+      document.getElementById('form').classList.toggle('show', !!pkg);
+      if (pkg) {
+        document.getElementById('sel-name').textContent = pkg.name + ' — ' + fmt(pkg.tokens);
+        document.getElementById('sel-price').textContent = pkg.price + ' ₽';
       }
     }
     
-    function cancelSelection() {
-      selectedPackage = null;
-      document.querySelectorAll('.package').forEach(el => el.classList.remove('selected'));
-      document.getElementById('email-section').classList.add('hidden');
-    }
+    window.setBrain = function(b) {
+      brain = b;
+      pkg = null;
+      render();
+    };
     
-    function submitPayment() {
-      const email = document.getElementById('email-input').value.trim();
-      
+    window.setPkg = function(id) {
+      pkg = PKGS[brain].find(p => p.id === id);
+      render();
+      document.getElementById('email').focus();
+    };
+    
+    document.getElementById('cancel-btn').onclick = function() {
+      pkg = null;
+      render();
+    };
+    
+    document.getElementById('submit-btn').onclick = function() {
+      const email = document.getElementById('email').value.trim();
       if (!email || !email.includes('@')) {
-        alert('Введи корректный email');
+        alert('Введи email');
         return;
       }
-      
-      if (!selectedPackage) {
+      if (!pkg) {
         alert('Выбери пакет');
         return;
       }
       
-      // Отправляем данные боту
-      const data = {
+      const data = JSON.stringify({
         action: 'buy_tokens',
-        packageId: selectedPackage.id,
-        brain: currentBrain,
+        packageId: pkg.id,
+        brain: brain,
         email: email,
-        tokens: selectedPackage.tokens,
-        price: selectedPackage.price
-      };
+        tokens: pkg.tokens,
+        price: pkg.price
+      });
       
-      if (tg) {
-        tg.sendData(JSON.stringify(data));
-        tg.close();
-      } else {
-        // Для тестирования без Telegram
-        console.log('Data to send:', data);
-        alert('Данные отправлены боту: ' + JSON.stringify(data));
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('status').classList.add('show');
+      
+      try {
+        if (tg && tg.sendData) {
+          tg.sendData(data);
+          // Не закрываем сразу - Telegram сам закроет
+        } else {
+          alert('Telegram WebApp недоступен. Data: ' + data);
+        }
+      } catch(e) {
+        alert('Ошибка: ' + e.message);
       }
-    }
+    };
     
     // Init
-    renderPackages();
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+    render();
   </script>
 </body>
 </html>
